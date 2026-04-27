@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>DISEÑO WEB</title>
+    <style>
+        /* --- fondo --- */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #1e1e2f; 
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 { margin-top: 20px; }
+
+        .descripcion {
+            max-width: 955px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            padding: 0 50px;
+            text-align: center;
+        }
+
+        /* --- ESTILOs --- */
+        .galeria-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+
+        .thumbnails {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .thumbnails img {
+            width: 130px;
+            height: 100px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        .thumbnails img:hover {
+            border-color: #ff4d6d;
+            transform: scale(1.05);
+        }
+
+        .visor img {
+            width: 600px;
+            height: 400px;
+            border: 5px solid #2c2c3c;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 50px 0;
+        }
+
+        /* --- juego --- */
+        .game-area {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .score-board {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+
+        .game {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            background: #2c2c3c;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid #3f3f5a;
+        }
+
+        .game input { display: none; }
+
+        .game label {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #ff4d6d;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .game label:hover { transform: scale(1.2); }
+
+        /* puntoa */
+        .p1 { top: 20px; left: 30px; }
+        .p2 { top: 100px; left: 200px; }
+        .p3 { top: 200px; left: 80px; }
+        .p4 { top: 150px; left: 150px; }
+        .p5 { top: 60px; left: 70px; }
+        .p6 { top: 140px; left: 240px; }
+        .p7 { top: 240px; left: 120px; }
+        .p8 { top: 190px; left: 190px; }
+        
+        .game input:checked + label { display: none; }
+
+        /* jugar otra ve */
+        #btn-reset {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        #btn-reset:hover { background: #ff758f; transform: translateY(-2px); }
+    </style>
+
+    <script type="text/javascript">
+        /* ---la normaota --- */
+        function MM_preloadImages() { 
+          var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+            var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+            if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+        }
+
+        function MM_findObj(n, d) { 
+          var p,i,x; if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+            d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+          if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+          for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+          if(!x && d.getElementById) x=d.getElementById(n); return x;
+        }
+
+        function MM_swapImage() { 
+          var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+           if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+        }
+
+        /* --- puntuja y rerun--- */
+        let puntos = 0;
+        const totalPuntos = 8;
+
+        function sumarPunto() {
+            puntos++;
+            document.getElementById('score').innerText = puntos;
+            if (puntos === totalPuntos) {
+                document.getElementById('btn-reset').style.display = 'inline-block';
+                document.getElementById('msg-final').innerHTML = "<strong>¡EXCELENTE! Los has atrapado todos ✌️</strong>";
+            }
+        }
+
+        function reiniciarJuego() {
+            puntos = 0;
+            document.getElementById('score').innerText = puntos;
+            document.getElementById('msg-final').innerText = "Haz clic en todos los puntos ✌️";
+            document.getElementById('btn-reset').style.display = 'none';
+            
+            // Desmarcar todos los checkboxes para que los puntos reaparezcan
+            const inputs = document.querySelectorAll('.game input');
+            inputs.forEach(input => input.checked = false);
+        }
+    </script>
+</head>
+
+<body onload="MM_preloadImages('fotos/co.jpeg','fotos/exa.jpeg','fotos/bcs.jpeg','fotos/css.jpeg','fotos/gal.jpeg')">
+
+    <H1>DISEÑO WEB</H1>
+    
+    <H2>Descripción</H2>
+    
+    <div class="descripcion">
+        <p>
+            La asignatura de Diseño Web forma parte de la capacitación de Informática a cargo de la profesora Verónica Ríos, en esta materia, los alumnos estudamos y aprendemos acerca de la formulación de códigos .html, con herramientas como Sublime Text, DreamWeaver y CSS. Hemos realizado diversos códigos con enfoques en listas (galerías), interfaz dinámica e incluso desarrollado pequeños juegos. Durante la impartición de esta, nos apoyamos en un manual en el cual se encuentran diversas etiquetas que pueden sernos de ayuda a la hora de programar.
+        </p>
+    </div>
+
+    <HR>
+    <p>Algunas de las actividades realizadas son:</p>
+
+    <div class="galeria-container">
+        <div class="thumbnails">
+            <img src="fotos/co.jpeg" name="img1" width="300" height="200" id="img1" nstyle="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/co.jpeg',1)" />
+            <img src="fotos/exa.jpeg" id="img2" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/exa.jpeg',1)" />
+            <img src="fotos/bcs.jpeg" id="img3" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/bcs.jpeg',1)" />
+            <img src="fotos/css.jpeg" id="img4" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/css.jpeg',1)" />
+            <img src="fotos/gal.jpeg" id="img5" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/gal.jpeg',1)" />
+        </div>
+
+        <div class="visor">
+            <img src="fotos/co.jpeg" name="contenedor" id="contenedor" />
+        </div>
+    </div>
+
+    <HR>
+
+    <div class="game-area">
+        <h1>✌️ Atrapa el punto</h1>
+        <div class="score-board">Puntos: <span id="score">0</span> / 8</div>
+
+        <div class="game">
+            <input type="checkbox" id="c1" onchange="sumarPunto()"><label for="c1" class="p1"></label>
+            <input type="checkbox" id="c2" onchange="sumarPunto()"><label for="c2" class="p2"></label>
+            <input type="checkbox" id="c3" onchange="sumarPunto()"><label for="c3" class="p3"></label>
+            <input type="checkbox" id="c4" onchange="sumarPunto()"><label for="c4" class="p4"></label>
+            <input type="checkbox" id="c5" onchange="sumarPunto()"><label for="c5" class="p5"></label>
+            <input type="checkbox" id="c6" onchange="sumarPunto()"><label for="c6" class="p6"></label>
+            <input type="checkbox" id="c7" onchange="sumarPunto()"><label for="c7" class="p7"></label>
+            <input type="checkbox" id="c8" onchange="sumarPunto()"><label for="c8" class="p8"></label>
+        </div>
+
+        <p id="msg-final" class="message">Haz clic en todos los puntos ✌️</p>
+        <button id="btn-reset" onclick="reiniciarJuego()">VOLVER A JUGAR</button>
+    </div>
+
+</body>
+</html>

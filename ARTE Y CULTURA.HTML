@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<HTML>
+<HEAD>
+    <TITLE>ARTE Y CULTURA</TITLE>
+    <script type="text/javascript">
+        function MM_preloadImages() { //v3.0
+          var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
+            var i,j=d.MM_p.length,a=MM_preloadImages.arguments; for(i=0; i<a.length; i++)
+            if (a[i].indexOf("#")!=0){ d.MM_p[j]=new Image; d.MM_p[j++].src=a[i];}}
+        }
+
+        function MM_findObj(n, d) { //v4.01
+          var p,i,x;  if(!d) d=document; if((p=n.indexOf("?"))>0&&parent.frames.length) {
+            d=parent.frames[n.substring(p+1)].document; n=n.substring(0,p);}
+          if(!(x=d[n])&&d.all) x=d.all[n]; for (i=0;!x&&i<d.forms.length;i++) x=d.forms[i][n];
+          for(i=0;!x&&d.layers&&i<d.layers.length;i++) x=MM_findObj(n,d.layers[i].document);
+          if(!x && d.getElementById) x=d.getElementById(n); return x;
+        }
+
+        function MM_swapImage() { //v3.0
+          var i,j=0,x,a=MM_swapImage.arguments; document.MM_sr=new Array; for(i=0;i<(a.length-2);i+=3)
+           if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
+        }
+    </script>
+</HEAD>
+<BODY bgcolor="#FFBBE1" onload="MM_preloadImages('fotos/imagen1.jpeg','fotos/imagen2.jpeg','fotos/imagen3.jpeg','fotos/imagen4.jpeg','fotos/imagen5.jpeg')">
+
+    <CENTER><H1>ARTE Y CULTURA</H1></CENTER>
+    
+    <center><H2>Descripción</H2></center>
+    
+    <p align="center" style="padding: 0 50px;">
+        Esta asignatura, como su nombre indica, se encuentra relacionada al arte. En ella aprendemos sobre historia del arte, el arte como una herramienta en la sociedad, el análisis del mismo y técnicas de este; entre las actividades que realizamos se encuentran obras, performance y pinturas. Gracias a las enseñanzas de la maestra Socorro Hirales, podemos comprender que el arte es una forma de expresarnos a través de la belleza, funciona como un medio para conectar con las personas, ya que es universal y, a su vez, se encuentra en constante evolución. Desde los comienzos de la humanidad ha servido para retratar lo que vemos, oímos y sentimos, además de ayudarnos a encontrar algo con lo que <b>sentirnos identificados y como un factor de cambio social.</b>
+    </p>
+
+    <HR>
+    <p align="center">Algunas de las actividades realizadas son:</p>
+
+    
+    <table width="955" border="0" cellpadding="125">
+      <tr>
+        <td width="144" valign="top">
+          <p><img src="fotos/imagen1.jpeg" name="img1" width="300" height="200" id="img1" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/imagen1.jpeg',1)" /></p>
+          <p><img src="fotos/imagen2.jpeg" name="img2" width="300" height="200" id="img2" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/imagen2.jpeg',1)" /></p>
+          <p><img src="fotos/imagen3.jpeg" name="img3" width="300" height="200" id="img3" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/imagen3.jpeg',1)" /></p>
+          
+          <p><img src="fotos/imagen5.jpeg" name="img5" width="300" height="200" id="img5" style="cursor:pointer" onclick="MM_swapImage('contenedor','','fotos/imagen5.jpeg',1)" /></p>
+        </td>
+
+         <td width="765" align="center" valign="middle">
+          <img src="fotos/imagen1.jpeg" name="contenedor" width="800" height="600" id="contenedor" />
+        </td>
+      </tr>
+    </table>
+    
+
+</BODY>
+</HTML>
